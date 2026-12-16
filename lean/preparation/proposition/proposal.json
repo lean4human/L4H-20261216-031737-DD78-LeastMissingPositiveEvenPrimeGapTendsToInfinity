@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $p_n$ be the $n$th prime in increasing order, with $p_1=2$",
+      "id": "indexed-primes",
+      "lean_fragment": "Nat.nth Nat.Prime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $d_n=p_{n+1}-p_n$ be the gap between consecutive primes.",
+      "id": "consecutive-gap",
+      "lean_fragment": "Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$1\\le n\\le x$",
+      "id": "index-cutoff",
+      "lean_fragment": "∃ n < x, gap n = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the least positive even integer $t$",
+      "id": "positive-even",
+      "lean_fragment": "0 < t ∧ t % 2 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $x$, define $r(x)$ to be the least positive even integer $t$ for which $d_n=t$ has no solution with $1\\le n\\le x$.",
+      "id": "missing-minimum",
+      "lean_fragment": "sInf {t : ℕ | 0 < t ∧ t % 2 = 0 ∧ ¬ (∃ n < x, gap n = t)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $r(x)\\to\\infty$ as $x\\to\\infty$?",
+      "id": "divergence",
+      "lean_fragment": "Filter.Tendsto r Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b5e6a0d411b3e6cdf4a3405eeb63f9dadfaf27c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts gaps starting with the gap from two to three and takes the least missing positive even value at each cutoff. Divergence is equivalent to each positive even value occurring at least once between consecutive primes.",
+      "credit": "Paul Erdős posed the divergence question in 1985. T. F. Bloom’s index makes the even-gap convention explicit, and Giorgos Kalogeropoulos records the sequence in OEIS A390769. Polymath8b, William D. Banks and Sayan Goswami established related results about gaps that recur.",
+      "motivation": "As more consecutive prime gaps are examined, the least positive even value still missing indicates how far that list has progressed toward containing every positive even gap.",
+      "statement": "For each positive integer $n$, let $p_n$ be the $n$th prime in increasing order, with $p_1=2$, and let $d_n=p_{n+1}-p_n$ be the gap between consecutive primes. For each positive integer $x$, define $r(x)$ to be the least positive even integer $t$ for which $d_n=t$ has no solution with $1\\le n\\le x$. Does $r(x)\\to\\infty$ as $x\\to\\infty$?",
+      "title": "Does the least missing positive even prime gap tend to infinity?"
+    },
+    "zh": {
+      "contribution": "形式化从二到三的间隔开始计数，并在每个截止点取最小的未出现正偶数。该最小值趋于无穷，等价于每个正偶数都至少一次成为相邻素数间隔。",
+      "credit": "保罗·埃尔德什于 1985 年提出这个发散问题。T. F. Bloom 的索引明确了偶数约定，Giorgos Kalogeropoulos 在 OEIS A390769 登记了这条数列。Polymath8b、William D. Banks 和 Sayan Goswami 得到了关于反复出现的间隔的相关结果。",
+      "motivation": "逐步查看相邻素数的间隔时，最小的未出现正偶数表明目前已覆盖从二开始的哪些连续偶数。",
+      "statement": "对每个正整数 $n$，令 $p_n$ 为按升序排列的第 $n$ 个素数，其中 $p_1=2$。记相邻素数间隔为 $d_n=p_{n+1}-p_n$。对每个正整数 $x$，令 $r(x)$ 为使方程 $d_n=t$ 在 $1\\le n\\le x$ 内无解的最小正偶整数 $t$。当 $x\\to\\infty$ 时，是否有 $r(x)\\to\\infty$？",
+      "title": "最小未出现的正偶素数间隔是否趋于无穷"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-031737-DD78-LeastMissingPositiveEvenPrimeGapTendsToInfinity",
+  "review_scope": {
+    "boundary_cases": "x=0 的前缀为空且 r(0)=2。x=1 只见间隔 1，故 r(1)=2。x=2 新增间隔 2，故 r(2)=4。x=3 再见一次间隔 2，故 r(3)=4，与 OEIS A390769 的前三项一致。",
+    "correspondence": {
+      "conclusion": "对每个自然数阈值 B，存在截止点 X，使每个 x ≥ X 都有 B ≤ r x。对吸收所有大下界的自然数序列，这等价于每个正偶 t 至少出现一次。",
+      "correspondence": "在相同的正整数截止点，两种记号枚举相同的 x 个间隔。两种定义都选同一非空缺失集合的最小元素。Lean 补定义空前缀 x=0，仅引入趋于无穷时可忽略的一个值。",
+      "definitions": "Nat.nth Nat.Prime k 取第 k+1 个素数。gap k 是接下来一个素数减去该素数，r x 是前 x 个 gap 值遗漏的最小正偶数。",
+      "hypotheses": "源稿用正整数 x 和一基下标 1 ≤ n ≤ x。令 k=n−1 得到 Lean 的 0 ≤ k < x。候选间隔 t 满足 t>0 且为偶数，缺失条件覆盖该前缀内的每个下标。",
+      "reviewer": "site-review-Jkq56-_nct_C_HCkNc6gES0uakNXjpENwf6tYYc12UA",
+      "scope": "冻结目标对应埃尔德什原刊的无归一化极限提问，也是固定 Formal Conjectures 文件中 erdos_853.parts.i 所述的第一项极限。该布尔命题的肯定回答要求每个正偶间隔出现一次，否定回答可由一个始终缺失的正偶间隔给出。",
+      "source_statement": "埃尔德什 1985 年论文第 5 节印刷第 80 页、式（12）后的首个完整段落定义 r(x)，并明确提出较弱的发散问题。影印页所印序号边界为 n ≤ x。印刷第 78 页定义相邻素数间隔。"
+    },
+    "dependencies": "定义只用 Mathlib 中的自然数素数枚举、自然数下确界及自然数 atTop 滤子。素数无穷保证每个枚举项存在。Polymath8b 的小间隙结论以及 Banks 和 Goswami 的集合交性质属于文献背景。",
+    "domains": "素数下标、截止点、间隔值和阈值均为自然数。Lean 下标从零起，t 的正性和奇偶性由两个显式谓词限定。正向相邻素数差总为正，自然数减法在这里等于通常的差。",
+    "nonvacuity": "令 M 为 0 和前 x 个间隔的最大值。2(M+1) 是严格超过 M 的正偶数，因而在每个有限前缀中都缺失。自然数良序保证 sInf 取到最小缺失值。若把 0 纳入候选，所有间隔为正会使最小值恒为 0。",
+    "preparer": "site-publication-8b5e6a0d411b3e6cdf4a3405eeb63f9dadfaf27c",
+    "reviewer": "site-review-Jkq56-_nct_C_HCkNc6gES0uakNXjpENwf6tYYc12UA",
+    "source_sha256": "726d8fe3de19b7dc47fa650615b087db388789f2590bd102a15059da4b3704d1",
+    "target_digest": "c3abebd1c510b92f32ab1410ce56f4f733888f9ebb3ee2ae867b431929701ef9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 5, printed p. 80 (PDF page 7), first complete paragraph after equation (12), the weaker divergence question. The definition of a consecutive prime gap is on printed p. 78.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in the cited chapter. T. F. Bloom’s Erdős Problems index states the even-gap convention. Giorgos Kalogeropoulos recorded the positive-even sequence as OEIS A390769. The cited work of Banks and Goswami concerns sets of recurring prime gaps.",
+    "revision": "8b5e6a0d411b3e6cdf4a3405eeb63f9dadfaf27c",
+    "sha256": "726d8fe3de19b7dc47fa650615b087db388789f2590bd102a15059da4b3704d1"
+  },
+  "source_digest": "726d8fe3de19b7dc47fa650615b087db388789f2590bd102a15059da4b3704d1",
+  "sources": {
+    "README.md": {
+      "sha256": "726d8fe3de19b7dc47fa650615b087db388789f2590bd102a15059da4b3704d1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let gap : ℕ → ℕ := fun n =>\n    Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n\n  let r : ℕ → ℕ := fun x =>\n    sInf {t : ℕ | 0 < t ∧ t % 2 = 0 ∧ ¬ (∃ n < x, gap n = t)}\n  Filter.Tendsto r Filter.atTop Filter.atTop\n",
+    "state": "preparing",
+    "target_digest": "c3abebd1c510b92f32ab1410ce56f4f733888f9ebb3ee2ae867b431929701ef9"
+  },
+  "target_id": "proposition"
+}
