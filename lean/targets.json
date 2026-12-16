@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-031737-DD78-LeastMissingPositiveEvenPrimeGapTendsToInfinity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c3abebd1c510b92f32ab1410ce56f4f733888f9ebb3ee2ae867b431929701ef9",
+      "source": {
+        "revision": "5d051a8f8eb1846d9fc96ea4b621665b7a176f6c",
+        "path": "README.md",
+        "sha256": "e97213eba25b83f762f4f283e80eeeab267e65363f87a395fbb6e4568258f0f9",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 5, printed p. 80 (PDF page 7), first complete paragraph after equation (12), the weaker divergence question. The definition of a consecutive prime gap is on printed p. 78.",
+        "prior_credit": "Paul Erdős posed the question in the cited chapter. T. F. Bloom’s Erdős Problems index states the even-gap convention. Giorgos Kalogeropoulos recorded the positive-even sequence as OEIS A390769. The cited work of Banks and Goswami concerns sets of recurring prime gaps."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $p_n$ be the $n$th prime in increasing order, with $p_1=2$, and let $d_n=p_{n+1}-p_n$ be the gap between consecutive primes. For each positive integer $x$, define $r(x)$ to be the least positive even integer $t$ for which $d_n=t$ has no solution with $1\\le n\\le x$. Does $r(x)\\to\\infty$ as $x\\to\\infty$?",
+          "title": "Does the least missing positive even prime gap tend to infinity?",
+          "value": "The formalization fixes the prefix by gap index, gives the minimum a positive even domain, and makes the divergence question equivalent to the occurrence of each positive even gap at least once."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $p_n$ 为按升序排列的第 $n$ 个素数，其中 $p_1=2$。记相邻素数间隔为 $d_n=p_{n+1}-p_n$。对每个正整数 $x$，令 $r(x)$ 为使方程 $d_n=t$ 在 $1\\le n\\le x$ 内无解的最小正偶整数 $t$。当 $x\\to\\infty$ 时，是否有 $r(x)\\to\\infty$？",
+          "title": "最小未出现的正偶素数间隔是否趋于无穷",
+          "value": "形式化按间隔序号固定有限前缀，将最小值的取值域限定为正偶数，并明确该极限问题等价于每个正偶数都至少出现一次为相邻素数间隔。"
+        }
+      }
+    }
+  }
 }
