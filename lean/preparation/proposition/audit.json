@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "索引 0 取 2，索引 1 取 3，索引 2 取 5。按这三个索引核对，前两次减法依次连接 2 到 3 和 3 到 5。",
+      "clause": "indexed-primes",
+      "conclusion": "将 k 代入 Lean 的枚举项所得的数就是自然语言中的 pₖ₊₁。这个换元也使 Lean 的后继下标 k+1 对应自然语言中紧接着的素数。",
+      "definitions": "Nat.nth 按自然数的顺序取满足 Nat.Prime 的数。从零计数时第一个满足谓词的自然数是 2，所以索引 0 正好对应题面的 p₁。",
+      "dependencies": "枚举只依赖 Mathlib 的 Nat.nth、Nat.Prime 及其自然顺序语义。自然数上的顺序决定每个素数只占一个位置。",
+      "hypotheses": "素数无穷，枚举对任意给定的有限下标都可取值。对于两个不同下标，素数的升序排列把较大的下标映为严格较大的素数。",
+      "nonvacuity": "素数无限性为每个自然下标提供实际对应的素数，因此在任意截止点扩大样本时，所涉及的每个枚举项都有一个素数位置。",
+      "quantifiers": "每个自然数 k 都确定一个素数 Nat.nth Nat.Prime k，对应一基题面的 n=k+1。两个枚举的对应关系覆盖全部正整数 n。",
+      "scope_and_credit": "埃尔德什在印刷第 78 页以相邻的两个素数定义 dₙ。双语稿把首项写成 p₁=2，从而可直接对照 Lean 的零基约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "gap 0=3−2=1，gap 1=5−3=2。此后相减的两项都是奇素数，所得间隔为正偶数。",
+      "clause": "consecutive-gap",
+      "conclusion": "Lean 中 gap k=t 的见证恰是题面中 dₖ₊₁=t 的见证。例如从 7 到 11 的一对相邻素数给出了间隔 4。",
+      "definitions": "用后一项减前一项得到相邻素数之差。由于素数枚举按升序进行，两个连续下标之间没有另一个素数下标。",
+      "dependencies": "相邻性来自同一 Nat.nth 枚举中相差一的下标。两端的顺序同时保障减法的自然数结果和通常整数差一致。",
+      "hypotheses": "严格升序给出 Nat.nth Nat.Prime k < Nat.nth Nat.Prime (k+1)，因此自然数减法在每个间隔位置都取到真正的正差值。",
+      "nonvacuity": "无穷素数枚举使每个下标都存在一个后继素数，因此每个 k 都有一对实际的相邻素数可供作差。",
+      "quantifiers": "对每个自然数 k，gap k 同时取素数下标 k 和 k+1。题面中的前一项为 pₖ₊₁，后一项为 pₖ₊₂，两个下标同时平移。",
+      "scope_and_credit": "这一相邻差定义对应埃尔德什印刷第 78 页的 dₙ。诸如 7−3=4 的素数差因其间有 5 而不能为本题提供间隔见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 x=1 时只纳入 Lean 下标 0，对应原稿下标 1。在 x=0 时不可能有自然数 n<0，故 Lean 的额外前缀为空。",
+      "clause": "index-cutoff",
+      "conclusion": "对于正整数 x，两侧前缀观察到的间隔值集合相同。对各自的存在陈述取否定，仍给出同一组缺失间隔。",
+      "definitions": "Lean 的 n 由 gap 的参数类型限制为自然数，所以 0 ≤ n 已由类型保证。严格上界 n < x 枚举零至 x 减一。",
+      "dependencies": "自然数上的 k+1 ≤ x 等价于 k < x。这个序关系恒等式将有限前缀完全对齐，并保证源稿与 Lean 的缺失条件一致。",
+      "hypotheses": "换元回去时取一基序号 k+1，正性自动成立。原稿的正整数截止点 x 同时是两个前缀的长度，无须移动截止点。",
+      "nonvacuity": "对每个 x≥1，原稿的 n=1 与 Lean 的下标 0 都落在前缀中。对每个 x，前缀最多产生 x 个不同的间隔值。",
+      "quantifiers": "对固定 x 和 t，存在一基 n 满足 1 ≤ n ≤ x 且 dₙ=t，当且仅当存在零基 k=n−1 满足 k < x 且 gap k=t。",
+      "scope_and_credit": "埃尔德什印刷第 80 页的影印原文在 dₙ=t 后写 n ≤ x。冻结稿显式给出正整数下标，和 Lean 的半开区间记录同一批间隔。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零虽满足偶数条件，但所有相邻素数差为正，零从不出现。一旦允许零进入候选，它就会使每个前缀的最小缺失值为零。",
+      "clause": "positive-even",
+      "conclusion": "取正偶候选使最小缺失间隔反映题目想问的覆盖性质。若改取全部正整数，始终缺失的 3 会使 r(x) ≤ 3。",
+      "definitions": "0 < t 排除零，t % 2 = 0 要求除以二的余数为零。两项合取在整个缺失集合中保留 2、4、6 等候选。",
+      "dependencies": "余数为零刻画被二整除。结合正整数素数枚举的严格增长以及唯一偶素数 2，使正偶限制和稿件的边界例子一致。",
+      "hypotheses": "2 到 3 是唯一涉及偶素数的相邻对。其余相邻对皆为奇素数之差，故间隔 3 在任意前缀乃至完整序列中都缺失。",
+      "nonvacuity": "正偶数有任意大的成员。即使前 x 个间隔都取互异的正偶数，候选序列中仍有无穷多个值尚未出现。",
+      "quantifiers": "对每个自然数 t，都同时检查 t>0 与 t 模二为零。候选域因此可等价写成 t=2k 且 k 是正整数。",
+      "scope_and_credit": "原刊写的是 smallest integer。Bloom 的问题 853 索引明确说明偶数约定，Kalogeropoulos 的 OEIS A390769 则明确采用正偶数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空前缀的缺失集合包含全部正偶数，故 r(0)=2。前三个间隔为 1、2、2，故 r(3)=4，重复出现一个值不会改变缺失集合。",
+      "clause": "missing-minimum",
+      "conclusion": "r(x) 本身是缺失的正偶值，并且每个严格小于 r(x) 的正偶数都已经出现。随着 x 增长，缺失集合只会缩小，所以 r 单调不减。",
+      "definitions": "sInf 作用于满足正性、偶性和前缀缺失的自然数集合。自然数良序保证非空集合的下确界就是该集合的最小成员。",
+      "dependencies": "缺失谓词依赖同一有限前缀内的相邻素数差。非空性只依赖前缀的有限长度与正偶数的无限性，下确界的解释只依赖自然数顺序。",
+      "hypotheses": "令 M 为 0 与前 x 个间隔的最大值。t=2(M+1) 严格大于所有已观察值，而且是正偶数，因而属于 sInf 所取的集合。",
+      "nonvacuity": "在 2、4、一直到 2(x+1) 的 x+1 个候选中，长度为 x 的前缀至多命中 x 个，所以一定有缺项并且 r(x) ≤ 2(x+1)。",
+      "quantifiers": "任给截止点 x，候选 t 满足缺失条件当且仅当每个小于 x 的自然下标 k 都有 gap k≠t。这个全称条件来自对前缀内存在见证的否定。",
+      "scope_and_credit": "原刊的 r(x) 取最小遗漏值。OEIS A390769 给出前三个间隔的具体核对例子，数据能验证 r(3) 的取值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限个截止点的取值不会影响 atTop。若存在永久缺失值，选最小的此类正偶数 t。所有较小正偶数各自出现后，r(x) 恒等于 t。",
+      "clause": "divergence",
+      "conclusion": "若极限成立，对正偶 t 选使 r(x)≥t+1 的截止点 x。此时 t 若仍缺失，则最小缺失值至多为 t，矛盾，因此 t 已在前缀中出现。",
+      "definitions": "atTop 的尾部是超过任一给定下界的自然数。输入和输出用同一个序滤子，因此趋于无穷表达的是 r 最终达到并保持任给下界。",
+      "dependencies": "证明该对应关系只用自然数尾部、缺失集合良序和有限多个见证可同时纳入同一前缀。Polymath8b 的结果仅保证存在某个不超过 246 的正偶间隔反复出现。",
+      "hypotheses": "若每个正偶间隔都曾出现，则小于 B 的正偶数只有有限多个。取它们首次出现的零基下标的最大值再加一，就得到所需的 X。空集合时可取 X=0。",
+      "nonvacuity": "前缀的最小缺失值在每个 x 都实际存在。极限量词要求所有有限阈值各自都有最终下界，故单个缺失值就能阻止越过它。",
+      "quantifiers": "自然数上的 atTop 极限展开为任给 B，存在 X，使所有 x ≥ X 都满足 B ≤ r(x)。取 B=t+1 就能对任一给定正偶 t 得到出现见证。",
+      "scope_and_credit": "本题是埃尔德什印刷第 80 页较弱的发散提问。单个间隔值反复出现，可保证该值从首次出现后一直不在缺失集合中。Banks 与 Goswami 的定理保证某些集合包含反复出现的间隔，仍允许一个预先指定的正偶数缺失。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0771a3ec985ae4126b77161aa80e10c6a550e6b39e24373114c8b1cbc0f47239",
+  "repository": "lean4human/L4H-20261216-031737-DD78-LeastMissingPositiveEvenPrimeGapTendsToInfinity",
+  "reviewer_operation": "site-review-Jkq56-_nct_C_HCkNc6gES0uakNXjpENwf6tYYc12UA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "保罗·埃尔德什 1985 年论文印刷第 78 页用相邻素数定义 dₙ，印刷第 80 页式（12）后的首个完整段落取使 dₙ=t 在 n≤x 内无解的最小 t，并明确提出 r(x) 趋于无穷。原刊的 smallest integer 按 Bloom 索引与 OEIS A390769 解释为正偶数。任取一基 1≤n≤x，减一就得到零基 0≤n−1<x，所以同一截止点的两种定义取同一非空集合的最小元。固定 Formal Conjectures 声明 erdos_853.parts.i 给出相同的第一极限提问。上游使用 n≤y。对同一零基序列，这等价于 n<y+1，截止点的单位平移不改变 atTop 极限。自然数 atTop 极限正好要求每个有限阈值最终被超过。若永久缺失某个正偶 t，则 r(x) 始终不超过 t。若每个正偶 t 都出现，则任一阈值之下只有有限多个正偶候选，选一个同时包含它们见证的前缀即可。由此确认稿件与 Lean 覆盖原刊所选的整个无归一化极限问题。",
+  "source_digest": "726d8fe3de19b7dc47fa650615b087db388789f2590bd102a15059da4b3704d1",
+  "target_id": "proposition"
+}
